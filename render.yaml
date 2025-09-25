@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: wordpress-cca
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    region: oregon
+    branch: master
+    buildCommand: ""
+    startCommand: "apache2-foreground"
+    disk:
+      name: wp-content
+      mountPath: /var/www/html/wp-content
+      sizeGB: 5
+    envVars:
+      - key: WORDPRESS_DB_HOST
+        fromDatabase:
+          name: cca-mysql-db
+          property: host
+      - key: WORDPRESS_DB_NAME
+        value: cca_wordpress
+      - key: WORDPRESS_DB_USER
+        fromDatabase:
+          name: cca-mysql-db
+          property: user
+      - key: WORDPRESS_DB_PASSWORD
+        fromDatabase:
+          name: cca-mysql-db
+          property: password
+      - key: WORDPRESS_TABLE_PREFIX
+        value: cca_
+      - key: WORDPRESS_DEBUG
+        value: "false"
+
+databases:
+  - name: cca-mysql-db
+    databaseName: cca_wordpress
+    user: cca_user
+    plan: starter

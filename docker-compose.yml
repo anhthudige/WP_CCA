@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  cca_database:
+    image: mysql:8.0
+    container_name: cca_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: cca_wordpress
+      MYSQL_USER: cca_user
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - cca_db_data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+    networks:
+      - cca_network
+
+  # WordPress Application
+  cca_wordpress:
+    depends_on:
+      - cca_database
+    image: wordpress:latest
+    container_name: cca_app
+    restart: always
+    ports:
+      - "8080:80"
+    environment:
+      WORDPRESS_DB_HOST: cca_database:3306
+      WORDPRESS_DB_NAME: cca_wordpress
+      WORDPRESS_DB_USER: cca_user
+      WORDPRESS_DB_PASSWORD: ${WORDPRESS_DB_PASSWORD}
+      WORDPRESS_TABLE_PREFIX: cca_
+    volumes:
+      - ./CCA:/var/www/html
+      - cca_wp_uploads:/var/www/html/wp-content/uploads
+    networks:
+      - cca_network
+
+  # phpMyAdmin for database management
+  cca_phpmyadmin:
+    depends_on:
+      - cca_database
+    image: phpmyadmin/phpmyadmin
+    container_name: cca_phpmyadmin
+    restart: always
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: cca_database
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    networks:
+      - cca_network
+
+volumes:
+  cca_db_data:
+  cca_wp_uploads:
+
+networks:
+  cca_network:
+    driver: bridge

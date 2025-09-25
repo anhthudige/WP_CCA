@@ -1,0 +1,73 @@
+# -------------------------------
+# Local Development Only
+# -------------------------------
+.env
+.env.local
+.env.development
+docker-compose.override.yml
+.docker/
+
+# -------------------------------
+# WordPress Core Files  
+# -------------------------------
+# WordPress core sẽ được tải tự động
+CCA/wp-admin/
+CCA/wp-includes/
+CCA/wp-*.php
+CCA/xmlrpc.php
+CCA/license.txt
+CCA/readme.html
+CCA/index.php
+CCA/wp-config-sample.php
+
+# -------------------------------
+# WordPress Uploads & Cache
+# -------------------------------
+CCA/wp-content/uploads/
+CCA/wp-content/cache/
+CCA/wp-content/backup*/
+CCA/wp-content/upgrade/
+CCA/wp-content/advanced-cache.php
+
+# -------------------------------
+# Database & Backups
+# -------------------------------
+*.sql
+*.sql.gz
+*.dump
+backups/
+database/
+db-backup/
+
+# -------------------------------
+# Logs & Temporary Files
+# -------------------------------
+*.log
+logs/
+*.tmp
+*.temp
+*~
+
+# -------------------------------
+# System Files
+# -------------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+._*
+
+# -------------------------------
+# Build & Dependencies (nếu có)
+# -------------------------------
+node_modules/
+npm-debug.log*
+vendor/
+composer.lock
+
+# -------------------------------
+# Custom Application Files
+# -------------------------------
+temp/
+private/
+local-config/
+
